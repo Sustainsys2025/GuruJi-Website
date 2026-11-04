@@ -7,6 +7,21 @@
   "description": "Browse through our collection of photographs from various Satsangs and celebrations throughout the year.",
   "events": [
     {
+      "slug": "oct26-guruji-satsang",
+      "title": "Oct26 - GuruJi Satsang",
+      "date": "October 2026",
+      "description": "Monthly GuruJi Satsang gathering with the community.",
+      "folder": "oct26-satsang",
+      "photos": [
+        "/images/gallery/oct26-satsang/photo-1.jpg",
+        "/images/gallery/oct26-satsang/photo-2.jpg",
+        "/images/gallery/oct26-satsang/photo-3.jpg",
+        "/images/gallery/oct26-satsang/photo-4.jpg",
+        "/images/gallery/oct26-satsang/photo-5.jpg"
+      ],
+      "coverPhoto": "/images/gallery/oct26-satsang/photo-1.jpg"
+    },
+    {
       "slug": "sep26-guruji-satsang",
       "title": "Sep26 - GuruJi Satsang",
       "date": "September 2026",
