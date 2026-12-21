@@ -27,6 +27,7 @@
       "label": "GuruJi Gallary",
       "href": "/gallery",
       "children": [
+        { "label": "Dec26 - GuruJi Satsang", "href": "/gallery/dec26-guruji-satsang" },
         { "label": "Nov26 - GuruJi Satsang", "href": "/gallery/nov26-guruji-satsang" },
         { "label": "Oct26 - GuruJi Satsang", "href": "/gallery/oct26-guruji-satsang" },
         { "label": "Sep26 - GuruJi Satsang", "href": "/gallery/sep26-guruji-satsang" },

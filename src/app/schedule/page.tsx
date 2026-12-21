@@ -31,7 +31,7 @@ function getNextSatsangDate(dates: { date: string }[]): string | null {
 }
 
 export default function SchedulePage() {
-  const nextDate = getNextSatsangDate(scheduleData.schedule2026.dates);
+  const nextDate = getNextSatsangDate(scheduleData.schedule.dates);
 
   return (
     <>
@@ -89,7 +89,7 @@ export default function SchedulePage() {
         </div>
       </section>
 
-      {/* Section 2: Schedule 2026 */}
+      {/* Section 2: Current Schedule */}
       <section className="py-14 md:py-20 bg-cream-200/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row-reverse gap-10 lg:gap-16 items-start">
@@ -97,7 +97,7 @@ export default function SchedulePage() {
               <div className="bg-cream-50 border border-lavender-100/30 rounded-2xl shadow-lg overflow-hidden">
                 <div className="bg-indigo-700 px-6 py-4 text-center">
                   <h3 className="font-heading font-bold text-lg text-cream-200">
-                    GURU Ji Satsang - Schedule 2026
+                    GURU Ji Satsang - Schedule {scheduleData.schedule.year}
                   </h3>
                 </div>
                 <div className="overflow-x-auto">
@@ -110,7 +110,7 @@ export default function SchedulePage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {scheduleData.schedule2026.dates.map((row, i) => {
+                      {scheduleData.schedule.dates.map((row, i) => {
                         const isNext = row.date === nextDate;
                         return (
                           <tr
@@ -152,14 +152,14 @@ export default function SchedulePage() {
             <div className="flex-1 reveal-left">
               <div className="text-lavender-400/50 text-lg mb-2">&#10022;</div>
               <h2 className="font-heading font-bold text-2xl md:text-3xl text-indigo-700 mb-3">
-                {scheduleData.schedule2026.heading}
+                {scheduleData.schedule.heading}
               </h2>
               <div className="w-16 h-0.5 bg-gradient-to-r from-lavender-400 to-transparent mb-6 rounded-full" />
               <p className="text-indigo-400 leading-relaxed mb-4">
-                {scheduleData.schedule2026.description}
+                {scheduleData.schedule.description}
               </p>
               <p className="text-indigo-400 leading-relaxed">
-                {scheduleData.schedule2026.closingNote}
+                {scheduleData.schedule.closingNote}
               </p>
             </div>
           </div>
@@ -207,52 +207,63 @@ export default function SchedulePage() {
         </div>
       </section>
 
-      {/* Section 4: Schedule 2025 Archive */}
+      {/* Section 4: Schedule Archive */}
       <section className="py-14 md:py-20 bg-cream-200/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row-reverse gap-10 lg:gap-16 items-start">
-            <div className="flex-1 w-full reveal-right">
-              <div className="bg-cream-50 border border-lavender-100/30 rounded-2xl shadow-lg overflow-hidden">
-                <div className="bg-indigo-700 px-6 py-4 text-center">
-                  <h3 className="font-heading font-bold text-lg text-cream-200">
-                    GURU Ji Satsang - Schedule 2025
-                  </h3>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="bg-lavender-50 border-b border-lavender-100/30">
-                        <th className="px-4 py-3 text-left text-xs font-bold text-indigo-700 uppercase tracking-wider">Date</th>
-                        <th className="px-4 py-3 text-left text-xs font-bold text-indigo-700 uppercase tracking-wider">Day</th>
-                        <th className="px-4 py-3 text-left text-xs font-bold text-indigo-700 uppercase tracking-wider">Timing</th>
-                        <th className="px-4 py-3 text-left text-xs font-bold text-indigo-700 uppercase tracking-wider">Occasion</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {scheduleData.schedule2025.dates.map((row, i) => (
-                        <tr key={row.date} className={`border-b border-lavender-100/20 ${i % 2 === 0 ? "bg-cream-50" : "bg-lavender-50/30"}`}>
-                          <td className="px-4 py-2.5 text-sm text-indigo-700 font-medium">{row.date}</td>
-                          <td className="px-4 py-2.5 text-sm text-indigo-400">{row.day}</td>
-                          <td className="px-4 py-2.5 text-sm text-indigo-400">{row.time}</td>
-                          <td className="px-4 py-2.5 text-sm text-lavender-500 font-medium">{row.occasion}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+            <div className="flex-1 w-full reveal-right space-y-8">
+              {scheduleData.archive.years.map((yr) => {
+                const hasOccasion = yr.dates.some((r) => "occasion" in r && r.occasion);
+                return (
+                  <div key={yr.year} className="bg-cream-50 border border-lavender-100/30 rounded-2xl shadow-lg overflow-hidden">
+                    <div className="bg-indigo-700 px-6 py-4 text-center">
+                      <h3 className="font-heading font-bold text-lg text-cream-200">
+                        GURU Ji Satsang - Schedule {yr.year}
+                      </h3>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full">
+                        <thead>
+                          <tr className="bg-lavender-50 border-b border-lavender-100/30">
+                            <th className="px-4 py-3 text-left text-xs font-bold text-indigo-700 uppercase tracking-wider">Date</th>
+                            <th className="px-4 py-3 text-left text-xs font-bold text-indigo-700 uppercase tracking-wider">Day</th>
+                            <th className="px-4 py-3 text-left text-xs font-bold text-indigo-700 uppercase tracking-wider">Timing</th>
+                            {hasOccasion && (
+                              <th className="px-4 py-3 text-left text-xs font-bold text-indigo-700 uppercase tracking-wider">Occasion</th>
+                            )}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {yr.dates.map((row, i) => (
+                            <tr key={row.date} className={`border-b border-lavender-100/20 ${i % 2 === 0 ? "bg-cream-50" : "bg-lavender-50/30"}`}>
+                              <td className="px-4 py-2.5 text-sm text-indigo-700 font-medium">{row.date}</td>
+                              <td className="px-4 py-2.5 text-sm text-indigo-400">{row.day}</td>
+                              <td className="px-4 py-2.5 text-sm text-indigo-400">{row.time}</td>
+                              {hasOccasion && (
+                                <td className="px-4 py-2.5 text-sm text-lavender-500 font-medium">
+                                  {"occasion" in row ? row.occasion : ""}
+                                </td>
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-            <div className="flex-1 reveal-left">
+            <div className="flex-1 reveal-left lg:sticky lg:top-28">
               <div className="text-lavender-400/50 text-lg mb-2">&#10022;</div>
               <h2 className="font-heading font-bold text-2xl md:text-3xl text-indigo-700 mb-3">
-                {scheduleData.schedule2025.heading}
+                {scheduleData.archive.heading}
               </h2>
               <div className="w-16 h-0.5 bg-gradient-to-r from-lavender-400 to-transparent mb-6 rounded-full" />
               <p className="text-indigo-400 leading-relaxed mb-4">
-                {scheduleData.schedule2025.description}
+                {scheduleData.archive.description}
               </p>
               <p className="text-indigo-400 leading-relaxed italic">
-                <strong className="text-indigo-600 not-italic">Please note:</strong> {scheduleData.schedule2025.note}
+                <strong className="text-indigo-600 not-italic">Please note:</strong> {scheduleData.archive.note}
               </p>
             </div>
           </div>
